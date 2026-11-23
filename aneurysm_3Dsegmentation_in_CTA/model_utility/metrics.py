@@ -31,7 +31,7 @@ def V_Recall(gr , pr) :   # lesion voxel detection rate
        keepdims=True , 
        dtype=tf.int32
     )
-    V_Recall = tf.math.divide(NtPos , NgrPos)
+    V_Recall = tf.math.divide_no_nan(NtPos , NgrPos)
     return V_Recall #tf.float64    
 
 def HD(y_true , y_pred) :
@@ -82,7 +82,7 @@ def dice(y_true , y_pred) :
         keepdims=True ,
         dtype=tf.int32
     )
-    Dice_score = tf.math.divide(overLapArea , grPos + prPos)
+    Dice_score = tf.math.divide_no_nan(overLapArea , grPos + prPos)
     return Dice_score # return tf.float64
 
 def precision(gr , pr) :
@@ -107,7 +107,7 @@ def precision(gr , pr) :
     )
 
     
-    precision = tf.math.divide(NtPos , (NtPos + NfPos))
+    precision = tf.math.divide_no_nan(NtPos , (NtPos + NfPos))
     return precision #tf.float64
 
 
