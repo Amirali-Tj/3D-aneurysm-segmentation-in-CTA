@@ -70,11 +70,21 @@ Where:
 ## 🗂️ Repository Structure
 
 ```text
-<!-- Update to match the repository -->
 .
-├── README.md
-├── requirements.txt
-├── ...
+├── aneurysm_3Dsegmentation_in_CTA/
+│   ├── inputPipeline/
+│   │   ├── train_test_split.py   # per-size / per-sample data splitting and tensor loading
+│   │   ├── utility.py            # volume reading, cropping, augmentation, normalization
+│   │   └── windowing.py          # HU windowing (fixed, random, and other experimental windowing classes)
+│   └── model_utility/
+│       ├── configuration.py      # weighted sum of losses, layer unfreezing
+│       ├── metrics.py            # V-Recall, Dice, Precision, Hausdorff distance, F1
+│       └── tuning.py             # Keras Tuner hypermodels
+├── run.ipynb                     # data loading, input pipeline, hyperparameter tuning, training
+├── evaluate.ipynb                # evaluation per lesion-size group
+├── requirement.txt
+├── LICENCE
+└── README.md
 ```
 
 ---
@@ -174,21 +184,29 @@ Typical dependencies include:
 - NumPy
 - nibabel
 - SciPy
-- matplotlib
+- surface-distance
 
 Install the required packages using:
 
 ```bash
-pip install -r requirements.txt
+pip install -r requirement.txt
 ```
 
 ---
 
 ## ▶️ Usage
 
-```text
-<!-- Add training and evaluation commands here -->
-```
+1. Clone the repository and install the requirements:
+
+   ```bash
+   git clone https://github.com/Amirali-Tj/3D-aneurysm-segmentation-in-CTA.git
+   cd 3D-aneurysm-segmentation-in-CTA
+   pip install -r requirement.txt
+   ```
+
+2. Place your data in the structure described in [Dataset Structure](#-dataset-structure) (the notebooks read it from `data/CTA nii`).
+3. Open `run.ipynb` to split the data per lesion size and per sample, build the input pipeline (cropping, augmentation, HU clipping), tune the hyperparameters with Keras Tuner, and train the SE-Res18-UNet.
+4. Open `evaluate.ipynb` to evaluate the trained models on the test set for all, small, medium and large aneurysms.
 
 ---
 
@@ -209,4 +227,4 @@ pip install -r requirements.txt
 
 ## 📄 License
 
-This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
+This project is licensed under the MIT License. See the [LICENCE](LICENCE) file for details.
